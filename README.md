@@ -151,6 +151,21 @@ and requires `-o`. It writes a new in-place-patched image and verifies a
 round trip through the reader. It does not establish vendor trust,
 authorization, or device-side acceptance.
 
+### VDFS1002 in-place file replacement
+
+```sh
+vdfs-tool unpack platform.img \
+  --replace-file root/etc/config/resource_information15.xml \
+  --replacement resource_information15.xml \
+  -o replaced.img
+```
+
+`--replace-file` is an in-place VDFS1002 research mode. It rewrites an
+uncompressed file directly or rebuilds a zlib/gzip compressed CZip/Gzp blob,
+pins the descriptor layout and kernel CRC, and requires an exact logical
+round trip before writing the output image. The replacement must fit the
+original physical allocation.
+
 ## Pack
 
 Pack a host directory into the default VDFS4 layout-2007 image:
@@ -237,8 +252,8 @@ submit a pull request to `develop`. After merging approved changes into
 
 Pull requests targeting `develop` run formatting, tests, and Clippy. A push to
 `main` runs the full test and cross-platform release pipeline. Releases use
-the next patch version after the highest existing `vMAJOR.MINOR.PATCH` tag,
-without requiring a manual `Cargo.toml` version bump.
+`vYEAR.MONTH.INCREMENT`, based on the UTC build year and month and incremented
+from 1 for each month, without requiring a manual `Cargo.toml` version bump.
 
 Pull requests also build the `x86_64-pc-windows-msvc` target to prevent
 Unix-only dependencies or APIs from reaching the release pipeline.
